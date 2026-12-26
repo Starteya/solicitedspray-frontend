@@ -19,11 +19,18 @@ export const addFirebaseAuthHeader = async (config) => {
 
 apiClient.interceptors.request.use(addFirebaseAuthHeader);
 
+export const validateRouteResponse = (response) => {
+  if (!Array.isArray(response.data?.routes)) {
+    throw new Error('The route search service returned an invalid response.');
+  }
+  return response;
+};
+
 export const fetchRoutes = (query, { page, signal } = {}) =>
   apiClient.get('/api/routes/search', {
     params: { query, ...(page === undefined ? {} : { page }) },
     signal,
-  });
+  }).then(validateRouteResponse);
 
 export const fetchRouteDetails = (id, { signal } = {}) =>
   apiClient.get(`/api/routes/${id}`, { signal });

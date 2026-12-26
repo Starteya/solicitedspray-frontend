@@ -21,11 +21,11 @@ untracked `.env.local`) and as repository Actions variables for deploy builds:
 - `REACT_APP_FIREBASE_PROJECT_ID`
 - `REACT_APP_FIREBASE_APP_ID`
 
-The Hosting workflows also use the existing Actions secrets
-`REACT_APP_API_BASE_URL`, `REACT_APP_RECAPTCHA_SITE_KEY`, and
-`FIREBASE_SERVICE_ACCOUNT_SOLICITEDSPRAY`. Firebase web configuration is
-included in the frontend bundle by design; never put service-account
-credentials or other private secrets in `REACT_APP_*` variables.
+The Hosting workflows use the existing `FIREBASE_SERVICE_ACCOUNT_SOLICITEDSPRAY`
+Actions secret. The production API and reCAPTCHA settings are loaded from
+`.env.production`; the Firebase web configuration is included in the frontend
+bundle by design. Never put service-account credentials or other private
+secrets in `REACT_APP_*` variables.
 
 The account page supports email/password registration and sign-in, password
 reset, email verification and verification status refresh, sign-out, and the

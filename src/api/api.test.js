@@ -10,7 +10,7 @@ jest.mock('../firebase', () => ({
 }));
 
 import { auth } from '../firebase';
-import { addFirebaseAuthHeader } from './api';
+import { addFirebaseAuthHeader, validateRouteResponse } from './api';
 
 test('adds the signed-in Firebase ID token to an API request', async () => {
   auth.currentUser.getIdToken.mockResolvedValue('firebase-id-token');
@@ -18,4 +18,10 @@ test('adds the signed-in Firebase ID token to an API request', async () => {
 
   expect(requestConfig.headers.Authorization).toBe('Bearer firebase-id-token');
   expect(auth.currentUser.getIdToken).toHaveBeenCalledTimes(1);
+});
+
+test('rejects an HTML fallback instead of returning invalid route data', () => {
+  expect(() => validateRouteResponse({ data: '<!doctype html>' })).toThrow(
+    'The route search service returned an invalid response.',
+  );
 });

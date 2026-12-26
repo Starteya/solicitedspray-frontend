@@ -7,6 +7,7 @@ import axios from "axios";
 import ReCAPTCHA from "react-google-recaptcha";
 
 function ContactPage() {
+  const recaptchaSiteKey = process.env.REACT_APP_RECAPTCHA_SITE_KEY;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -97,6 +98,12 @@ function ContactPage() {
         {statusError && <div className={styles.errorMessage}>{statusError}</div>}
 
         {/* Contact Form */}
+        {!recaptchaSiteKey ? (
+          <p role="alert" className={styles.errorMessage}>
+            The contact form is temporarily unavailable. Please email
+            {' '}<a href="mailto:estrelloapps@gmail.com">estrelloapps@gmail.com</a>.
+          </p>
+        ) : (
         <form className={styles.contactForm} onSubmit={handleSubmit}>
           {/* Name Field */}
           <div className={styles.formGroup}>
@@ -141,7 +148,7 @@ function ContactPage() {
 
           {/* reCAPTCHA */}
           <div className={styles.formGroup}>
-            <ReCAPTCHA sitekey={process.env.REACT_APP_RECAPTCHA_SITE_KEY} onChange={handleCaptchaChange} />
+            <ReCAPTCHA sitekey={recaptchaSiteKey} onChange={handleCaptchaChange} />
           </div>
 
           {/* Submit Button */}
@@ -149,6 +156,7 @@ function ContactPage() {
             {loading ? "Submitting...ff" : "Submit"}
           </button>
         </form>
+        )}
       </div>
 
       {/* Bottom Links */}
