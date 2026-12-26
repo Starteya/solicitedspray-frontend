@@ -1,7 +1,7 @@
 // src/pages/SearchResultsPage.js
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 import { fetchRoutes as requestRoutes } from '../api/api';
 import RouteList from '../components/RouteList';
 import Spinner from '../components/Spinner';

@@ -1,7 +1,7 @@
 // src/pages/RoutePage.js
 
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router';
 import { fetchRouteDetails } from '../api/api';
 import VideoEmbed from '../components/VideoEmbed';
 import Spinner from '../components/Spinner'; // For loading state

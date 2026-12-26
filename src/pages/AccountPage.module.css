@@ -1,0 +1,99 @@
+.accountPage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  color: #fff;
+  background: #121212;
+  font-family: Arial, sans-serif;
+}
+
+.accountPage nav {
+  margin-bottom: 28px;
+}
+
+.accountPage h1,
+.accountPage h2 {
+  font-family: Arial, sans-serif;
+}
+
+.accountPage h1 {
+  margin-bottom: 24px;
+}
+
+.formContainer,
+.accountDetails {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.formContainer h2,
+.accountDetails h2 {
+  margin-bottom: 20px;
+}
+
+.formContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formContainer input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.accountPage button {
+  padding: 10px 14px;
+  border: 1px solid #777;
+  border-radius: 6px;
+  background: #292929;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.accountPage button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.textButton {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #b2b2ff !important;
+}
+
+.message {
+  color: #a6e3a1;
+}
+
+.error {
+  color: #ff9d9d;
+}
+
+.accountDetails pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 6px;
+  background: #1e1e1e;
+  text-align: left;
+}

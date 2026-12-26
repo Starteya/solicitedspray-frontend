@@ -1,7 +1,7 @@
 // src/pages/ContactPage.js
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import styles from "./ContactPage.module.css"; // Import the CSS file
 import axios from "axios";
 import ReCAPTCHA from "react-google-recaptcha";

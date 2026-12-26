@@ -1,7 +1,7 @@
 // src/pages/PrivacyPage.module.js
 
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import styles from './PrivacyPage.module.css';
 
 function PrivacyPage() {
@@ -49,9 +49,10 @@ function PrivacyPage() {
           <li>IP address and general location (city or region)</li>
         </ul>
         <p>
-          We do not collect personal information such as your name, email address, phone number, or physical address unless you voluntarily provide it (e.g., when contacting us).
+          We do not collect personal information such as your name, phone number, or physical address unless you voluntarily provide it (e.g., when contacting us). If you create an account, your email address and authentication information are processed by Firebase Authentication to provide account sign-in, password reset, and email verification. We use this information to authenticate your account and do not use it for advertising.
         </p>
         <ul>
+          <li>Firebase Authentication: Account email addresses and authentication data are processed by Google Firebase when you register, sign in, reset your password, or verify your email. See the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy and Security information</a>.</li>
           <li>Google Analytics: We use Google Analytics to collect traffic data. This data is anonymized and aggregated and is used to improve the website’s performance. No personal data is linked to your account or actions.</li>
         </ul>
 
@@ -109,7 +110,7 @@ function PrivacyPage() {
         <p>
           We may update this Privacy Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. Any changes will be posted on this page, and the "Last Updated" date below will be updated accordingly.
         </p>
-        <h3>Last Updated: September 5, 2025</h3>
+        <h3>Last Updated: December 26, 2026</h3>
       </div>
     </div>
   );

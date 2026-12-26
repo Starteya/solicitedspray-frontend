@@ -1,7 +1,7 @@
 // src/pages/HomePage.js
 
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import SearchBar from "../components/SearchBar";
 import styles from "./HomePage.module.css";
 
@@ -24,6 +24,7 @@ function HomePage() {
 
       {/* Bottom Links */}
       <div className={styles.bottomLinks}>
+        <Link to="/account">Account</Link>
         <Link to="/contact">Contact</Link>
         <Link to="/privacy">Privacy</Link>
       </div>

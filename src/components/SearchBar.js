@@ -2,7 +2,7 @@
 // A search bar that provides live-search auto complete from the route database
 
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import styles from './SearchBar.module.css';
 import { fetchRoutes } from '../api/api'; // import fetchRoutes function which fetches data from backend
 

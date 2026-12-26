@@ -3,8 +3,9 @@ import {
   BrowserRouter as Router, 
   Routes, 
   Route, 
-  useLocation 
-} from 'react-router-dom';
+  useLocation,
+  Link,
+} from 'react-router';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -13,9 +14,11 @@ import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
 import AddVideoPage from './pages/AddVideoPage';
 import RoutePage from './pages/RoutePage';
+import AccountPage from './pages/AccountPage';
 
 // Components
 import SearchBar from './components/SearchBar';
+import { AuthProvider } from './context/AuthContext';
 
 // CSS
 import './App.css';
@@ -24,7 +27,7 @@ function App() {
   const location = useLocation();
 
   // Hide the entire sticky header on home, contact, & privacy
-const hideHeader = ['/', '/contact', '/privacy'].includes(location.pathname);
+  const hideHeader = ['/', '/contact', '/privacy'].includes(location.pathname);
 
   return (
     <div className="App">
@@ -38,6 +41,7 @@ const hideHeader = ['/', '/contact', '/privacy'].includes(location.pathname);
             SolicitedSpray
           </h1>
           <SearchBar />
+          <Link to="/account">Account</Link>
         </header>
       )}
 
@@ -49,6 +53,7 @@ const hideHeader = ['/', '/contact', '/privacy'].includes(location.pathname);
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/add-video" element={<AddVideoPage />} />
+          <Route path="/account" element={<AccountPage />} />
         </Routes>
       </main>
     </div>
@@ -57,8 +62,10 @@ const hideHeader = ['/', '/contact', '/privacy'].includes(location.pathname);
 
 export default function Root() {
   return (
-    <Router>
-      <App />
-    </Router>
+    <AuthProvider>
+      <Router>
+        <App />
+      </Router>
+    </AuthProvider>
   );
 }
