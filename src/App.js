@@ -31,6 +31,8 @@ function App() {
 
   return (
     <div className="App">
+      <Link to="/account" className="accountLink">Account</Link>
+
       {/* Header is completely hidden on Home */}
       {!hideHeader && (
         <header className="app-header">
@@ -41,7 +43,6 @@ function App() {
             SolicitedSpray
           </h1>
           <SearchBar />
-          <Link to="/account">Account</Link>
         </header>
       )}
 

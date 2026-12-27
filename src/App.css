@@ -13,6 +13,23 @@
   box-sizing: border-box;
 }
 
+.accountLink {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1101;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #b2b2ff;
+  text-decoration: none;
+}
+
+.accountLink:hover {
+  background: #292929;
+}
+
 /* Sticky Header */
 .app-header {
   display: flex;

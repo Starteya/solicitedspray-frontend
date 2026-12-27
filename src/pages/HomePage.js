@@ -24,7 +24,6 @@ function HomePage() {
 
       {/* Bottom Links */}
       <div className={styles.bottomLinks}>
-        <Link to="/account">Account</Link>
         <Link to="/contact">Contact</Link>
         <Link to="/privacy">Privacy</Link>
       </div>
